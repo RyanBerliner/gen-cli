@@ -11,6 +11,9 @@ class Ollama(BaseProvider):
             'model': self.model,
             'system': system_prompt,
             'prompt': prompt,
+            # yes/no. this is older ollama api ... newer versions seem to
+            # support reasoning levels
+            'think': bool(self.effort),
             'stream': True,
         }
 
@@ -19,3 +22,10 @@ class Ollama(BaseProvider):
 
         if not data['done']:
             return data['response']
+
+    def _is_thinking_progress(self, line):
+        data = json.loads(line)
+
+        # i've only tested gemma, i have no clue if this is standardized
+        # across other models
+        return bool(data.get('thinking', False))
