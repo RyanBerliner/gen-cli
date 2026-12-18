@@ -1,7 +1,6 @@
-import os
 import sys
-import configparser
 
+from gen.config import get_configs
 from gen.utils import user_selection
 from gen.providers import (
     Cerebras,
@@ -21,8 +20,7 @@ def generate(
     context_primary_file_content=None,
     context_supporting_files=None,
 ):
-    config = configparser.ConfigParser()
-    config.read(os.path.join(os.path.expanduser('~'), '.gen', 'config'))
+    config = get_configs()
     options = config[profile]
     model = options.get('model')
     effort = options.get('effort')

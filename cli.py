@@ -7,6 +7,7 @@ from gen.prompt import get_system_prompt
 from gen.thinker import StdErrThinker, QuietThinker
 from gen.differ import HashDiffer, RewriteDiffer
 from gen.editor import content_to_line_tree, line_tree_to_content
+from gen.config import pretty_configs
 from gen import (
     generate,
     output_token,
@@ -19,15 +20,26 @@ if __name__ == '__main__':
         description='[gen]erate LLM completions',
     )
 
-    parser.add_argument('prompt')
+    parser.add_argument('prompt', nargs='?')
     parser.add_argument('file', nargs='?', type=argparse.FileType('r+'))
     parser.add_argument('-c', '--context-files', nargs='+',
                         type=argparse.FileType('r+'))
     parser.add_argument('-e', '--edit', action='store_true')
     parser.add_argument('-x', '--hash-edit', action='store_true')
     parser.add_argument('--quiet', action='store_true')
+    # TODO: i think this needs to default to DEFAULT to use the configparser
+    #       standard format
     parser.add_argument('--profile', default='default')
+    parser.add_argument('-l', '--list-profiles', action='store_true')
     args = parser.parse_args()
+
+    if args.list_profiles:
+        configs = pretty_configs()
+        sys.stdout.write(configs)
+        exit(0)
+
+    if args.prompt is None:
+        parser.error('You must provide a prompt')
 
     generate_kwargs = {
         'user_prompt': args.prompt,
