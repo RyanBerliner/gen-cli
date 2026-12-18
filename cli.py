@@ -27,8 +27,6 @@ if __name__ == '__main__':
     parser.add_argument('-e', '--edit', action='store_true')
     parser.add_argument('-x', '--hash-edit', action='store_true')
     parser.add_argument('--quiet', action='store_true')
-    # TODO: i think this needs to default to DEFAULT to use the configparser
-    #       standard format
     parser.add_argument('--profile', default='default')
     parser.add_argument('-l', '--list-profiles', action='store_true')
     args = parser.parse_args()

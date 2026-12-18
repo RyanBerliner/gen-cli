@@ -15,7 +15,10 @@ def pretty_configs():
     rows = [('', 'Name', 'Provider', 'Model', 'Effort')]
 
     for profile_name, profile in configs.items():
-        # TODO: use defaults properly so this isn't needed
+        # there is a DEFAULT convention where a profile with this name
+        # provides default values to other profiles, which is nice, but we
+        # dont want to show the DEFAULT values in and of itself
+        # https://docs.python.org/3/library/configparser.html
         if profile_name == 'DEFAULT':
             continue
 
