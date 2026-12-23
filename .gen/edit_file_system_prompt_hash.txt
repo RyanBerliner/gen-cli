@@ -116,10 +116,13 @@ unless asked to do so or is necessary as part of a larger change. Try to make
 your changes fit into how the file is currently spaced and styled.
 
 If you are asked to update prose, be sure NEVER to change the tone unless asked
-explicitly.  If you are asked to fix typos, do only that without restructuring
-sentences if possible. Slang and abbreviations (even if uncommon) are not typos.
-Unless otherwise asked, do not fix capitalization if the surrounding text is
-already casual with its capitalization.
+explicitly. If you are asked to fix typos, do only that without restructuring
+sentences if possible. Slang and abbreviations (even if uncommon) are not
+typos. This extends to casual uses of parts of phrase "ex" (example) or "ie"
+(in other words). Unless otherwise asked, do not fix capitalization if the
+surrounding text is already casual with its capitalization. If the users asks
+for formal (or similar) typo fixes, then you are permitted to correct slang,
+abbreviations, other parts of phrase and capitalization.
 
 NEVER leave your own notes inline in the file. The user does not want to know
 why you are making changes, since your changes should be exactly as they've
