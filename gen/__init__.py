@@ -1,5 +1,3 @@
-import sys
-
 from gen.config import get_configs
 from gen.utils import user_selection
 from gen.providers import (
