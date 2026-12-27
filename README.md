@@ -104,11 +104,11 @@ model = gemma4:e2b
 
 ### Supported Provider Configurations
 
-| Provider | Model    | Endpoint     | Key      | Effort   |
-|:---------|:---------|:-------------|:---------|:---------|
-| cerebras | required | n/a          | required | optional |
-| grok     | required | n/a          | required | optional |
-| ollama   | required | required[^1] | n/a      | n/a      |
-| openai   | required | n/a          | required | optional |
+| Provider       | Model    | Endpoint     | Key      | Effort   |
+|:---------------|:---------|:-------------|:---------|:---------|
+| cerebras       | required | n/a          | required | optional |
+| grok           | required | n/a          | required | optional |
+| ollama (local) | required | required[^1] | n/a      | optional |
+| openai         | required | n/a          | required | optional |
 
 [^1]: Do not include the path. An example valid endpoint is http://localhost:8000
