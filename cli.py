@@ -8,9 +8,9 @@ from gen.thinker import StdErrThinker, QuietThinker
 from gen.differ import HashDiffer, RewriteDiffer
 from gen.editor import content_to_line_tree, line_tree_to_content
 from gen.config import pretty_configs
+from gen.outputter import stdout_outputter
 from gen import (
     generate,
-    output_token,
     edit_file,
 )
 
@@ -43,7 +43,7 @@ if __name__ == '__main__':
         'user_prompt': args.prompt,
         'system_prompt': get_system_prompt(args),
         'thinker': StdErrThinker() if not args.quiet else QuietThinker(),
-        'outputter': output_token,
+        'outputter': stdout_outputter,
         'profile': args.profile,
         'context_stdin': None,
         'context_primary_file_content': None,

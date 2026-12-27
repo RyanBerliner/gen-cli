@@ -106,8 +106,3 @@ def edit_file(file, differ, **generate_kwargs):
         generate_kwargs['thinker'].reset()
         differ.reset()
         return edit_file(file, differ, **generate_kwargs)
-
-
-def output_token(token):
-    sys.stdout.write(token)
-    sys.stdout.flush()
