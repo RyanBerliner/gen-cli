@@ -18,6 +18,7 @@ def generate(
     context_stdin=None,
     context_primary_file_content=None,
     context_supporting_files=None,
+    context_git_diff=None,
 ):
     config = get_configs()
     options = config[profile]
@@ -65,6 +66,12 @@ def generate(
             '<primary_file_context>\n' + \
             f'{context_primary_file_content}\n' + \
             '</primary_file_context>\n\n'
+
+    if context_git_diff is not None:
+        prompt += \
+            '<git_diff_context>\n' + \
+            f'{context_git_diff}\n' + \
+            '</git_diff_context>\n\n'
 
     prompt += user_prompt
 

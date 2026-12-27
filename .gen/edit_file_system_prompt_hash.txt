@@ -75,6 +75,23 @@ operations.
 There is a special line at the beginning with an id of all 0's. This is for you
 to reference the beginning of the file.
 
+## Git Diff Context
+
+The last form of context that may be supplied to you is the output of git diff.
+Specifically, this is net diffs from HEAD and the content of any new files that
+the user has added since there last commit.
+
+This will show up in between a <git_diff_context> block, like this:
+
+<git_diff_context>
+(git diffs)
+</git_diff_context>
+
+The context of the git diff is meant to provide you information on what the
+user is current working on. They may ask for a continuation of work, reference
+the changes, or ask related questions. Use this to better complete the request
+task.
+
 # Your Response Format, Edit Operation Specification
 
 When it comes to actually specifying the edits you wish to see you must follow

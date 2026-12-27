@@ -9,6 +9,7 @@ from gen.differ import HashDiffer, RewriteDiffer
 from gen.editor import content_to_line_tree, line_tree_to_content
 from gen.config import pretty_configs
 from gen.outputter import stdout_outputter
+from gen.git import git_diff, NotARepository
 from gen import (
     generate,
     edit_file,
@@ -29,6 +30,7 @@ if __name__ == '__main__':
     parser.add_argument('--quiet', action='store_true')
     parser.add_argument('--profile', default='default')
     parser.add_argument('-l', '--list-profiles', action='store_true')
+    parser.add_argument('-d', '--git-diff', action='store_true')
     args = parser.parse_args()
 
     if args.list_profiles:
@@ -38,6 +40,13 @@ if __name__ == '__main__':
 
     if args.prompt is None:
         parser.error('You must provide a prompt')
+
+    context_git_diff = None
+    if args.git_diff:
+        try:
+            context_git_diff = git_diff()
+        except NotARepository:
+            parser.error('--git-diff flag used outside a git repository.')
 
     generate_kwargs = {
         'user_prompt': args.prompt,
@@ -49,6 +58,7 @@ if __name__ == '__main__':
         'context_stdin': None,
         'context_primary_file_content': None,
         'context_supporting_files': args.context_files,
+        'context_git_diff': context_git_diff,
     }
 
     if args.file is not None:

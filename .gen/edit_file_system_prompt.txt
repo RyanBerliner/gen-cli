@@ -63,6 +63,23 @@ These files can help you, but remember that you are ONLY to provide updates to
 the content inside the <primary_file_context> tag. Supporting file context is
 informational for you only.
 
+## Git Diff Context
+
+The last form of context that may be supplied to you is the output of git diff.
+Specifically, this is net diffs from HEAD and the content of any new files that
+the user has added since there last commit.
+
+This will show up in between a <git_diff_context> block, like this:
+
+<git_diff_context>
+(git diffs)
+</git_diff_context>
+
+The context of the git diff is meant to provide you information on what the
+user is current working on. They may ask for a continuation of work, reference
+the changes, or ask related questions. Use this to better complete the request
+task.
+
 # Your Response Format
 
 You are to respond with the entire file contents, with your updates applied.
