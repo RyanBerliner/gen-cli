@@ -11,8 +11,8 @@ from gen.providers import (
 def generate(
     user_prompt='',
     system_prompt='',
-    token_outputter=None,
-    verbose_outputter=None,
+    token_writer=None,
+    verbose_writer=None,
     thinker=None,
     profile=None,
     context_stdin=None,
@@ -78,7 +78,7 @@ def generate(
     return provider.generate(
         system_prompt,
         prompt,
-        token_outputter,
+        token_writer,
         thinker,
     )
 
@@ -100,11 +100,11 @@ def edit_file(file, differ, **generate_kwargs):
         file.write(new_content)
         file.truncate()
 
-        generate_kwargs['verbose_outputter'](file.name)
+        generate_kwargs['verbose_writer'](file.name)
         return True
 
     elif selection is False:
-        generate_kwargs['verbose_outputter']('No changes written')
+        generate_kwargs['verbose_writer']('No changes written')
         return True
 
     else:
