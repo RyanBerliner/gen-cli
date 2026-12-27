@@ -13,7 +13,8 @@ from gen.providers import (
 def generate(
     user_prompt='',
     system_prompt='',
-    outputter=None,
+    token_outputter=None,
+    verbose_outputter=None,
     thinker=None,
     profile=None,
     context_stdin=None,
@@ -72,7 +73,7 @@ def generate(
     return provider.generate(
         system_prompt,
         prompt,
-        outputter,
+        token_outputter,
         thinker,
     )
 
@@ -94,11 +95,11 @@ def edit_file(file, differ, **generate_kwargs):
         file.write(new_content)
         file.truncate()
 
-        sys.stdout.write(file.name)
+        generate_kwargs['verbose_outputter'](file.name)
         return True
 
     elif selection is False:
-        sys.stdout.write('No changes written')
+        generate_kwargs['verbose_outputter']('No changes written')
         return True
 
     else:

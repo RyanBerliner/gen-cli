@@ -43,7 +43,8 @@ if __name__ == '__main__':
         'user_prompt': args.prompt,
         'system_prompt': get_system_prompt(args),
         'thinker': StdErrThinker() if not args.quiet else QuietThinker(),
-        'outputter': stdout_outputter,
+        'token_outputter': stdout_outputter,
+        'verbose_outputter': stdout_outputter,
         'profile': args.profile,
         'context_stdin': None,
         'context_primary_file_content': None,
@@ -76,7 +77,7 @@ if __name__ == '__main__':
                 )
 
     if file_differ is not None:
-        generate_kwargs['outputter'] = file_differ.output_diff
+        generate_kwargs['token_outputter'] = file_differ.output_diff
         accepted = False
 
         while not accepted:
